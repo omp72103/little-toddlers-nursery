@@ -1,0 +1,10 @@
+{
+  "name": "little-toddlers-nursery",
+  "appId": "6b18e25ed56f5a4efa864c47",
+  "site": {
+    "installCommand": "npm install",
+    "buildCommand": "npm run build",
+    "serveCommand": "npm run dev",
+    "outputDirectory": "./dist"
+  }
+}

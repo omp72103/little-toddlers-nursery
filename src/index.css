@@ -1,0 +1,322 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+/* The entire block that used to live here (Inter font-family reset, plain
+   `a`/`button` colors, a `prefers-color-scheme` media query) was leftover
+   Vite starter-template CSS, wrapped in one big comment and never actually
+   live — the app's real theme system is the `@layer base` block below plus
+   `.dark`. Removed rather than kept commented, and replaced with the one
+   rule that's actually needed: a mobile safety net so a single stray wide
+   element can never force horizontal scroll/pinch-zoom on a phone. */
+html, body {
+  margin: 0;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+body {
+  min-width: 320px;
+  -webkit-tap-highlight-color: transparent;
+}
+button, a, [role="button"], input, select, textarea, label { touch-action: manipulation; }
+
+/* Phones: 16px form text stops iOS Safari from zooming into every field. */
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px !important; }
+}
+
+/* Installed app (PWA): keep content clear of the notch / status bar / home indicator. */
+@media (display-mode: standalone), (display-mode: window-controls-overlay) {
+  body {
+    padding-top: env(safe-area-inset-top);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    overscroll-behavior-y: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  input, textarea, [contenteditable], .cm-editor, p, td, li, pre, code { user-select: text; -webkit-user-select: text; }
+}
+.pb-safe { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
+
+
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 20%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 20%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 20%;
+    --primary: 217 91% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 199 89% 48%;
+    --font-heading: 'Sora', sans-serif;
+    --font-body: 'Manrope', sans-serif;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+  .dark {
+    /* Deep navy/blue palette instead of flat desaturated black — every token
+       carries real hue (222deg, blue) and saturation so cards, popovers,
+       inputs, and the sidebar all read as futuristic navy glass, not black. */
+    --background: 222 40% 11%;
+    --foreground: 210 40% 97%;
+    --card: 220 36% 15%;
+    --card-foreground: 210 40% 97%;
+    --popover: 220 36% 14%;
+    --popover-foreground: 210 40% 97%;
+    --primary: 195 90% 56%;
+    --primary-foreground: 222 47% 10%;
+    --secondary: 220 28% 20%;
+    --secondary-foreground: 210 40% 94%;
+    --muted: 220 28% 20%;
+    --muted-foreground: 215 22% 72%;
+    --accent: 213 55% 26%;
+    --accent-foreground: 210 40% 97%;
+    --destructive: 0 68% 48%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 26% 26%;
+    --input: 220 26% 26%;
+    --ring: 195 90% 56%;
+    --chart-1: 210 90% 60%;
+    --chart-2: 185 80% 50%;
+    --chart-3: 260 70% 65%;
+    --chart-4: 40 85% 60%;
+    --chart-5: 340 75% 60%;
+    --sidebar-background: 222 38% 13%;
+    --sidebar-foreground: 210 30% 92%;
+    --sidebar-primary: 199 89% 56%;
+    --sidebar-primary-foreground: 222 47% 10%;
+    --sidebar-accent: 213 50% 24%;
+    --sidebar-accent-foreground: 210 40% 97%;
+    --sidebar-border: 220 26% 24%;
+    --sidebar-ring: 195 90% 56%;
+  }
+  .dark body {
+    /* Ambient glow wash behind everything in dark mode, matching the light-mode
+       blurred-blob treatment so dark mode feels intentional, not a plain
+       black inversion. */
+    background:
+      radial-gradient(ellipse 900px 600px at 15% -10%, rgba(59,130,246,0.20), transparent 60%),
+      radial-gradient(ellipse 800px 700px at 100% 10%, rgba(34,211,238,0.15), transparent 60%),
+      radial-gradient(ellipse 700px 600px at 50% 100%, rgba(139,92,246,0.13), transparent 60%),
+      hsl(var(--background));
+    background-attachment: fixed;
+  }
+}
+
+
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background font-body text-foreground antialiased;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight text-slate-800 dark:text-slate-100;
+  }
+}
+
+/* App-wide "clay" surface classes. Several older pages (CreateTest and
+   others) were built entirely against .clay-card / .clay-button, but those
+   were previously only ever defined inside Landing's page-scoped <style>
+   block — meaning every other page using them rendered with no styling at
+   all. Defining them here, in @layer components (lower priority than
+   Tailwind utilities), means any page-level utility classes combined with
+   them (e.g. "clay-card bg-pink-50") still override as expected, while pages
+   that only use the bare class now get the same soft glass treatment used
+   across the redesigned Dashboard / Test Management / Question Bank pages. */
+@layer components {
+  .clay-card {
+    @apply rounded-2xl border border-white/70 bg-white/75 shadow-[0_8px_30px_rgba(37,99,235,0.07)] backdrop-blur-xl transition-colors duration-300 dark:border-white/10 dark:bg-card/90 dark:shadow-[0_8px_24px_rgba(0,0,0,0.3)];
+  }
+  .clay-button {
+    @apply rounded-xl border border-slate-200/80 bg-white/80 text-slate-700 shadow-sm transition-all duration-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-200 dark:focus-visible:ring-cyan-400;
+  }
+}
+
+/* Premium sidebar scrollbar — the nav list (`[data-sidebar="content"]`)
+   previously scrolled with the browser's flat default bar, which clashed
+   with the floating glass/gradient sidebar around it. Thin, pill-shaped,
+   gradient thumb matching the sidebar's blue→cyan accent, fully transparent
+   track so it disappears into the glass background when not in use, and a
+   brighter glow on hover so it still reads as interactive. Firefox gets the
+   closest equivalent via `scrollbar-color` since it has no pseudo-elements. */
+[data-sidebar="content"] {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(56, 189, 248, 0.45) transparent;
+  scrollbar-gutter: stable;
+}
+[data-sidebar="content"]::-webkit-scrollbar {
+  width: 6px;
+}
+[data-sidebar="content"]::-webkit-scrollbar-track {
+  background: transparent;
+}
+[data-sidebar="content"]::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #3b82f6, #22d3ee);
+  border-radius: 999px;
+  transition: background 0.2s ease;
+}
+[data-sidebar="content"]::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #2563eb, #06b6d4);
+  box-shadow: 0 0 8px rgba(34, 211, 238, 0.6);
+}
+
+/* Premium main-content scrollbar — same treatment as the sidebar above,
+   applied to the page's own scroll container (`.app-main-scroll`, the
+   `overflow-auto` wrapper in Layout.jsx) so the whole app scrolls with one
+   consistent, branded thumb instead of the sidebar looking special and
+   everything else using the flat OS default. */
+.app-main-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(56, 189, 248, 0.45) transparent;
+  scrollbar-gutter: stable;
+}
+.app-main-scroll::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+.app-main-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.app-main-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #3b82f6, #22d3ee);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.app-main-scroll::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #2563eb, #06b6d4);
+  background-clip: padding-box;
+  box-shadow: 0 0 8px rgba(34, 211, 238, 0.6);
+}
+.dark .app-main-scroll {
+  scrollbar-color: rgba(34, 211, 238, 0.35) transparent;
+}
+.dark [data-sidebar="content"] {
+  scrollbar-color: rgba(34, 211, 238, 0.35) transparent;
+}
+.dark [data-sidebar="content"]::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #0ea5e9, #22d3ee);
+}
+.dark [data-sidebar="content"]::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #38bdf8, #67e8f9);
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.5);
+}
+
+/* Premium dialog/modal scrollbar — matches the sidebar's gradient thumb
+   treatment above. Applies to every Radix Dialog/AlertDialog surface and any
+   scrollable region nested inside them (Create Coding Lab dialog, View
+   Results dialogs, import lists, etc.), which previously fell back to the
+   browser's flat default scrollbar and looked out of place next to the
+   glass/gradient dialog chrome. */
+[role="dialog"],
+[role="alertdialog"],
+[role="dialog"] *,
+[role="alertdialog"] * {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(56, 189, 248, 0.45) transparent;
+}
+[role="dialog"]::-webkit-scrollbar,
+[role="alertdialog"]::-webkit-scrollbar,
+[role="dialog"] *::-webkit-scrollbar,
+[role="alertdialog"] *::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+[role="dialog"]::-webkit-scrollbar-track,
+[role="alertdialog"]::-webkit-scrollbar-track,
+[role="dialog"] *::-webkit-scrollbar-track,
+[role="alertdialog"] *::-webkit-scrollbar-track {
+  background: transparent;
+}
+[role="dialog"]::-webkit-scrollbar-thumb,
+[role="alertdialog"]::-webkit-scrollbar-thumb,
+[role="dialog"] *::-webkit-scrollbar-thumb,
+[role="alertdialog"] *::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #3b82f6, #22d3ee);
+  border-radius: 999px;
+  transition: background 0.2s ease;
+}
+[role="dialog"]::-webkit-scrollbar-thumb:hover,
+[role="alertdialog"]::-webkit-scrollbar-thumb:hover,
+[role="dialog"] *::-webkit-scrollbar-thumb:hover,
+[role="alertdialog"] *::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #2563eb, #06b6d4);
+  box-shadow: 0 0 8px rgba(34, 211, 238, 0.6);
+}
+.dark [role="dialog"],
+.dark [role="alertdialog"],
+.dark [role="dialog"] *,
+.dark [role="alertdialog"] * {
+  scrollbar-color: rgba(34, 211, 238, 0.35) transparent;
+}
+.dark [role="dialog"]::-webkit-scrollbar-thumb,
+.dark [role="alertdialog"]::-webkit-scrollbar-thumb,
+.dark [role="dialog"] *::-webkit-scrollbar-thumb,
+.dark [role="alertdialog"] *::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #0ea5e9, #22d3ee);
+}
+.dark [role="dialog"]::-webkit-scrollbar-thumb:hover,
+.dark [role="alertdialog"]::-webkit-scrollbar-thumb:hover,
+.dark [role="dialog"] *::-webkit-scrollbar-thumb:hover,
+.dark [role="alertdialog"] *::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #38bdf8, #67e8f9);
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.5);
+}
+
+/* ---------- Landing page (nursery theme) ---------- */
+.landing h1, .landing h2, .landing h3, .landing h4 { font-family: 'Baloo 2', 'Nunito', sans-serif; letter-spacing: -0.01em; }
+.landing { font-family: 'Nunito', system-ui, sans-serif; color: #3b2a4a; }
+.landing h1, .landing h2, .landing h3, .landing h4 { color: #2e1f47; }
+.bg-dots {
+  background-image: radial-gradient(rgba(255, 181, 71, 0.35) 1.5px, transparent 1.6px);
+  background-size: 22px 22px;
+}
+.text-rainbow {
+  background: linear-gradient(90deg, #ff6b8b, #ffb547 30%, #34c38f 60%, #4aa8ff 85%, #9b6bff);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+@keyframes floaty { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-14px) rotate(3deg); } }
+@keyframes drift { from { transform: translateX(-10%); } to { transform: translateX(110vw); } }
+@keyframes wiggle { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.animate-floaty { animation: floaty 6s ease-in-out infinite; }
+.animate-wiggle { animation: wiggle 2.8s ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 30s linear infinite; }
+.cloud-drift { animation: drift linear infinite; }
+.kid-card { @apply rounded-[28px] border-4 border-white bg-white shadow-[0_18px_40px_-12px_rgba(76,40,120,0.25)]; }
+.btn-kid { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-kid text-lg font-bold text-white shadow-[0_8px_0_0_rgba(0,0,0,0.12)] transition-all hover:-translate-y-0.5 active:translate-y-1 active:shadow-none; }
+@media print { .no-print { display: none !important; } }
