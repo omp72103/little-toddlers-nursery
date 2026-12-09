@@ -14,6 +14,16 @@ export const base44 = createClient({
 
 export const db = base44.entities;
 
+// Base44 only sends people back to the app's own domain after Google sign-in,
+// so sign-in returns to this Base44 page, which forwards to /auth/callback here.
+export const BASE44_SITE = "https://little-toddlers-nursery-fa864c47.base44.app";
+
+export function signInWithGoogle(returnTo = "/app") {
+  try { localStorage.setItem("ltn_return_to", returnTo); } catch { /* ignore */ }
+  const from = `${BASE44_SITE}/go-vercel`;
+  window.location.href = `/api/apps/auth/login?app_id=${APP_ID}&from_url=${encodeURIComponent(from)}`;
+}
+
 /** Every record of an entity (pages through the API so lists are never cut short). */
 export async function listAll(entity, sort = "-created_date", query = null) {
   const items = [];

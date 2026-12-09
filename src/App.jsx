@@ -7,6 +7,8 @@ import { AuthProvider, useAuth } from "@/lib/auth";
 import AppLayout from "@/components/layout/AppLayout";
 import Landing from "@/pages/Landing";
 import Login from "@/pages/Login";
+import AuthCallback from "@/pages/AuthCallback";
+import ResetPassword from "@/pages/ResetPassword";
 
 const Dashboard = lazy(() => import("@/pages/Dashboard"));
 const Enquiries = lazy(() => import("@/pages/Enquiries"));
@@ -45,6 +47,8 @@ export default function App() {
             <Routes>
               <Route path="/" element={<Landing />} />
               <Route path="/login" element={<Login />} />
+              <Route path="/auth/callback" element={<AuthCallback />} />
+              <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/app" element={<Protected><Dashboard /></Protected>} />
               <Route path="/app/enquiries" element={<Protected><Enquiries /></Protected>} />
               <Route path="/app/students" element={<Protected><Students /></Protected>} />
