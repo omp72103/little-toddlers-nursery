@@ -38,6 +38,20 @@ The app calls the Base44 API through same-origin `/api/*` requests:
 
 Entities: `Enquiry`, `Student`, `FeeInvoice`, `Payment`, `Attendance`, `Notice` (+ built-in `User` with roles `admin` / `teacher` / `user`).
 
+## Deploy
+
+**Vercel**, once: on vercel.com, choose *Add New → Project*, import `omp72103/little-toddlers-nursery` and keep the defaults (Vite, `npm run build`, `dist`). After that, every push to `main` deploys automatically. `vercel.json` already proxies `/api` to Base44, so you don't need any environment variables.
+
+**Base44 hosting**: build the site and publish it to the Base44 app with the Base44 CLI:
+
+```bash
+npm install && npm run build
+npx base44 link        # pick "Little Toddlers Nursery" (6b18e25ed56f5a4efa864c47)
+npx base44 site deploy # uploads ./dist to https://little-toddlers-nursery-fa864c47.base44.app
+```
+
+**First login**: open `/login` and create an account with the Base44 owner email (or sign in if it already exists). Then open *Team & settings*, give teachers the **Teacher** role and, if you want, click **Load sample data**.
+
 ## Run locally
 
 ```bash
